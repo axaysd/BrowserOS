@@ -9,7 +9,6 @@ dcheck_always_on=false
 enable_sparkle=true
 
 
-enable_reading_list=false
 enable_reporting=false
 enable_service_discovery=false
 enable_widevine=true
