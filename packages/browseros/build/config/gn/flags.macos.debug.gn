@@ -23,3 +23,6 @@ proprietary_codecs=true
 enable_platform_hevc = true
 disable_fieldtrial_testing_config=true
 
+# new macOS build flags
+use_system_xcode = true
+use_clang_modules = false
