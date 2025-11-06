@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/importer/importer_uma.cc b/chrome/browser/importer/importer_uma.cc
-index d50675a79eb60..945a50ee09631 100644
+index d50675a79eb60..fa28adace33b7 100644
 --- a/chrome/browser/importer/importer_uma.cc
 +++ b/chrome/browser/importer/importer_uma.cc
 @@ -25,6 +25,7 @@ enum ImporterTypeMetrics {
@@ -14,7 +14,7 @@ index d50675a79eb60..945a50ee09631 100644
      case user_data_importer::TYPE_BOOKMARKS_FILE:
        metrics_type = IMPORTER_METRICS_BOOKMARKS_FILE;
        break;
-+    case TYPE_CHROME:
++    case user_data_importer::TYPE_CHROME:
 +      metrics_type = IMPORTER_METRICS_CHROME;
 +      break;
    }

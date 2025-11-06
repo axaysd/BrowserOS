@@ -1,5 +1,5 @@
 diff --git a/chrome/utility/importer/importer_creator.cc b/chrome/utility/importer/importer_creator.cc
-index 5f8f27c70bafe..81072e053d2ec 100644
+index 5f8f27c70bafe..1cbed296ad922 100644
 --- a/chrome/utility/importer/importer_creator.cc
 +++ b/chrome/utility/importer/importer_creator.cc
 @@ -8,6 +8,7 @@
@@ -14,7 +14,7 @@ index 5f8f27c70bafe..81072e053d2ec 100644
  #if !BUILDFLAG(IS_CHROMEOS)
      case user_data_importer::TYPE_FIREFOX:
        return new FirefoxImporter();
-+    case TYPE_CHROME:
++    case user_data_importer::TYPE_CHROME:
 +      return new ChromeImporter();
  #endif
  #if BUILDFLAG(IS_MAC)
