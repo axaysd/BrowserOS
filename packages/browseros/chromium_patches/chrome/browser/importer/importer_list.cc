@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/importer/importer_list.cc b/chrome/browser/importer/importer_list.cc
-index 62546b572bab8..2c53d58d5dea4 100644
+index 62546b572bab8..d43cfaa5353df 100644
 --- a/chrome/browser/importer/importer_list.cc
 +++ b/chrome/browser/importer/importer_list.cc
 @@ -6,10 +6,15 @@
@@ -93,7 +93,7 @@ index 62546b572bab8..2c53d58d5dea4 100644
 +
 +bool ChromeImporterCanImport(const base::FilePath& profile_path, uint16_t* services) {
 +  DCHECK(services);
-+  *services = importer::NONE;
++  *services = user_data_importer::NONE;
 +
 +  if (!base::PathExists(profile_path))
 +    return false;
@@ -105,27 +105,27 @@ index 62546b572bab8..2c53d58d5dea4 100644
 +  base::FilePath secure_preferences_path = profile_path.Append(FILE_PATH_LITERAL("Secure Preferences"));
 +
 +  if (base::PathExists(bookmarks_path))
-+    *services |= importer::FAVORITES;
++    *services |= user_data_importer::FAVORITES;
 +
 +  if (base::PathExists(history_path))
-+    *services |= importer::HISTORY;
++    *services |= user_data_importer::HISTORY;
 +
 +  if (base::PathExists(passwords_path))
-+    *services |= importer::PASSWORDS;
++    *services |= user_data_importer::PASSWORDS;
 +
 +  if (base::PathExists(preferences_path)) {
-+    *services |= importer::AUTOFILL_FORM_DATA;
-+    *services |= importer::SEARCH_ENGINES;
++    *services |= user_data_importer::AUTOFILL_FORM_DATA;
++    *services |= user_data_importer::SEARCH_ENGINES;
 +
 +    // Check for extensions in preferences
 +    if (HasExtensionsToImport(preferences_path) ||
 +        (base::PathExists(secure_preferences_path) &&
 +         HasExtensionsToImport(secure_preferences_path))) {
-+      *services |= importer::EXTENSIONS;
++      *services |= user_data_importer::EXTENSIONS;
 +    }
 +  }
 +
-+  return *services != importer::NONE;
++  return *services != user_data_importer::NONE;
 +}
 +
 +base::Value::List GetChromeSourceProfiles(const base::FilePath& local_state_path) {
@@ -175,7 +175,7 @@ index 62546b572bab8..2c53d58d5dea4 100644
 +  return profiles;
 +}
 +
-+void DetectChromeProfiles(std::vector<importer::SourceProfile>* profiles) {
++void DetectChromeProfiles(std::vector<user_data_importer::SourceProfile>* profiles) {
 +  base::ScopedBlockingCall scoped_blocking_call(FROM_HERE,
 +                                               base::BlockingType::MAY_BLOCK);
 +
@@ -201,19 +201,19 @@ index 62546b572bab8..2c53d58d5dea4 100644
 +
 +    base::FilePath profile_folder = chrome_path.Append(
 +        base::FilePath::StringType(profile_id->begin(), profile_id->end()));
-+    uint16_t services = importer::NONE;
++    uint16_t services = user_data_importer::NONE;
 +
 +    if (!ChromeImporterCanImport(profile_folder, &services))
 +      continue;
 +
-+    importer::SourceProfile chrome;
++    user_data_importer::SourceProfile chrome;
 +    if (*profile_id == "Default") {
 +      chrome.importer_name = l10n_util::GetStringUTF16(IDS_IMPORT_FROM_CHROME);
 +    } else {
 +      chrome.importer_name = l10n_util::GetStringUTF16(IDS_IMPORT_FROM_CHROME) +
 +                            u" - " + base::UTF8ToUTF16(*name);
 +    }
-+    chrome.importer_type = importer::TYPE_CHROME;
++    chrome.importer_type = user_data_importer::TYPE_CHROME;
 +    chrome.services_supported = services;
 +    chrome.source_path = profile_folder;
 +    profiles->push_back(chrome);
