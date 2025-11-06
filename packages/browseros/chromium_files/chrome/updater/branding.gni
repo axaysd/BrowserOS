@@ -38,7 +38,7 @@ if (is_chrome_branded) {
   legacy_service_name_prefix = "cupdate"
   prefs_access_mutex = "{A6B9ECD5-772A-4D3F-BFEB-CF9340534A3E}"
   setup_mutex_prefix = "{25569F82-3B67-4185-8127-88E4CF803680}"
-  grdfile_name = "browseros_strings"
+  grdfile_name = "chromium_strings"
   extra_args_is_chrome_branded = "IS_CHROME_BRANDED=False"
   update_check_url = ""
   updater_event_logging_url = ""
