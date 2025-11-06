@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/importer/importer_list.cc b/chrome/browser/importer/importer_list.cc
-index 5898c273ff443..d709456441330 100644
+index 62546b572bab8..2c53d58d5dea4 100644
 --- a/chrome/browser/importer/importer_list.cc
 +++ b/chrome/browser/importer/importer_list.cc
 @@ -6,10 +6,15 @@
@@ -19,8 +19,8 @@ index 5898c273ff443..d709456441330 100644
  #include "chrome/browser/shell_integration.h"
  #include "chrome/common/importer/firefox_importer_utils.h"
 @@ -17,6 +22,7 @@
- #include "chrome/common/importer/importer_data_types.h"
  #include "chrome/grit/generated_resources.h"
+ #include "components/user_data_importer/common/importer_data_types.h"
  #include "ui/base/l10n/l10n_util.h"
 +#include "base/logging.h"
  
@@ -221,9 +221,9 @@ index 5898c273ff443..d709456441330 100644
 +}
 +
  #if BUILDFLAG(IS_WIN)
- void DetectIEProfiles(std::vector<importer::SourceProfile>* profiles) {
-   base::ScopedBlockingCall scoped_blocking_call(FROM_HERE,
-@@ -67,6 +263,21 @@ void DetectBuiltinWindowsProfiles(
+ void DetectIEProfiles(
+     std::vector<user_data_importer::SourceProfile>* profiles) {
+@@ -71,6 +267,21 @@ void DetectBuiltinWindowsProfiles(
  
  #endif  // BUILDFLAG(IS_WIN)
  
@@ -243,9 +243,9 @@ index 5898c273ff443..d709456441330 100644
 +#endif  // BUILDFLAG(IS_WIN)
 +
  #if BUILDFLAG(IS_MAC)
- void DetectSafariProfiles(std::vector<importer::SourceProfile>* profiles) {
-   base::ScopedBlockingCall scoped_blocking_call(FROM_HERE,
-@@ -83,8 +294,30 @@ void DetectSafariProfiles(std::vector<importer::SourceProfile>* profiles) {
+ void DetectSafariProfiles(
+     std::vector<user_data_importer::SourceProfile>* profiles) {
+@@ -88,8 +299,30 @@ void DetectSafariProfiles(
    safari.services_supported = items;
    profiles->push_back(safari);
  }
@@ -276,7 +276,7 @@ index 5898c273ff443..d709456441330 100644
  // |locale|: The application locale used for lookups in Firefox's
  // locale-specific search engines feature (see firefox_importer.cc for
  // details).
-@@ -163,8 +396,10 @@ std::vector<importer::SourceProfile> DetectSourceProfilesWorker(
+@@ -170,8 +403,10 @@ std::vector<user_data_importer::SourceProfile> DetectSourceProfilesWorker(
  #if BUILDFLAG(IS_WIN)
    if (shell_integration::IsFirefoxDefaultBrowser()) {
      DetectFirefoxProfiles(locale, &profiles);
@@ -287,7 +287,7 @@ index 5898c273ff443..d709456441330 100644
      DetectBuiltinWindowsProfiles(&profiles);
      DetectFirefoxProfiles(locale, &profiles);
    }
-@@ -172,11 +407,15 @@ std::vector<importer::SourceProfile> DetectSourceProfilesWorker(
+@@ -179,11 +414,15 @@ std::vector<user_data_importer::SourceProfile> DetectSourceProfilesWorker(
    if (shell_integration::IsFirefoxDefaultBrowser()) {
      DetectFirefoxProfiles(locale, &profiles);
      DetectSafariProfiles(&profiles);
