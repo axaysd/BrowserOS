@@ -1,6 +1,6 @@
 diff --git a/chrome/utility/importer/chrome_importer.cc b/chrome/utility/importer/chrome_importer.cc
 new file mode 100644
-index 0000000000000..609375d8ee543
+index 0000000000000..5b121cca3a62c
 --- /dev/null
 +++ b/chrome/utility/importer/chrome_importer.cc
 @@ -0,0 +1,591 @@
@@ -25,7 +25,7 @@ index 0000000000000..609375d8ee543
 +#include "components/user_data_importer/common/imported_bookmark_entry.h"
 +#include "components/user_data_importer/common/importer_data_types.h"
 +#include "components/user_data_importer/common/importer_url_row.h"
-+#include "chrome/utility/importer/favicon_reencode.h"
++#include "components/user_data_importer/content/favicon_reencode.h"
 +#include "sql/database.h"
 +#include "sql/statement.h"
 +#include "ui/base/l10n/l10n_util.h"
@@ -540,7 +540,7 @@ index 0000000000000..609375d8ee543
 +  }
 +
 +  std::optional<base::Value::Dict> preferences =
-+      base::JSONReader::ReadDict(preferences_content);
++      base::JSONReader::ReadDict(preferences_content, base::JSON_PARSE_CHROMIUM_EXTENSIONS);
 +  if (!preferences) {
 +    LOG(ERROR) << "ChromeImporter: Failed to parse JSON from " << preferences_path.value();
 +    return extension_ids;

@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/side_panel/side_panel_util.cc b/chrome/browser/ui/views/side_panel/side_panel_util.cc
-index b1fb784415a46..06961d71414cd 100644
+index b1fb784415a46..ff491e8ace77e 100644
 --- a/chrome/browser/ui/views/side_panel/side_panel_util.cc
 +++ b/chrome/browser/ui/views/side_panel/side_panel_util.cc
 @@ -21,6 +21,7 @@
@@ -10,14 +10,15 @@ index b1fb784415a46..06961d71414cd 100644
  #include "chrome/browser/ui/views/side_panel/side_panel_coordinator.h"
  #include "chrome/browser/ui/views/side_panel/side_panel_registry.h"
  #include "chrome/browser/ui/views/side_panel/side_panel_ui.h"
-@@ -86,6 +87,14 @@ void SidePanelUtil::PopulateGlobalEntries(Browser* browser,
+@@ -86,6 +87,15 @@ void SidePanelUtil::PopulateGlobalEntries(Browser* browser,
          ->CreateAndRegisterEntry(browser, window_registry);
    }
  #endif
 +
 +  // Add third-party LLM panel.
 +  if (base::FeatureList::IsEnabled(features::kThirdPartyLlmPanel)) {
-+    ThirdPartyLlmPanelCoordinator::GetOrCreateForBrowser(browser)
++    browser->browser_window_features()
++        ->third_party_llm_panel_coordinator()
 +        ->CreateAndRegisterEntry(window_registry);
 +  }
 +

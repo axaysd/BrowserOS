@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/webui/settings/import_data_handler.cc b/chrome/browser/ui/webui/settings/import_data_handler.cc
-index 1e4ecb4f71569..3677b096f2456 100644
+index 1e4ecb4f71569..0f6e00d5f62ba 100644
 --- a/chrome/browser/ui/webui/settings/import_data_handler.cc
 +++ b/chrome/browser/ui/webui/settings/import_data_handler.cc
 @@ -146,6 +146,9 @@ void ImportDataHandler::HandleImportData(const base::Value::List& args) {
@@ -7,7 +7,7 @@ index 1e4ecb4f71569..3677b096f2456 100644
      selected_items |= user_data_importer::SEARCH_ENGINES;
    }
 +  if (*type_dict.FindBool(prefs::kImportDialogExtensions)) {
-+    selected_items |= importer::EXTENSIONS;
++    selected_items |= user_data_importer::EXTENSIONS;
 +  }
  
    const user_data_importer::SourceProfile& source_profile =

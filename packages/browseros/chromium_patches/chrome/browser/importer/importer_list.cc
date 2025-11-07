@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/importer/importer_list.cc b/chrome/browser/importer/importer_list.cc
-index 62546b572bab8..d43cfaa5353df 100644
+index 62546b572bab8..072d2d89ee990 100644
 --- a/chrome/browser/importer/importer_list.cc
 +++ b/chrome/browser/importer/importer_list.cc
 @@ -6,10 +6,15 @@
@@ -44,7 +44,7 @@ index 62546b572bab8..d43cfaa5353df 100644
 +  }
 +
 +  std::optional<base::Value::Dict> preferences =
-+      base::JSONReader::ReadDict(preferences_content);
++      base::JSONReader::ReadDict(preferences_content, base::JSON_PARSE_CHROMIUM_EXTENSIONS);
 +  if (!preferences) {
 +    LOG(INFO) << "browseros: Failed to parse preferences file as JSON: " << preferences_path.AsUTF8Unsafe();
 +    return false;
@@ -138,7 +138,7 @@ index 62546b572bab8..d43cfaa5353df 100644
 +    }
 +
 +    std::optional<base::Value::Dict> local_state_dict =
-+        base::JSONReader::ReadDict(local_state_content);
++        base::JSONReader::ReadDict(local_state_content, base::JSON_PARSE_CHROMIUM_EXTENSIONS);
 +
 +    if (local_state_dict) {
 +      const auto* profile_dict = local_state_dict->FindDict("profile");
